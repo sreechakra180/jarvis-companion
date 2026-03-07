@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* JARVIS AI Companion Design System - Solo Leveling Inspired */
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --background: 240 10% 8%;
+    --foreground: 280 15% 95%;
+    
+    /* JARVIS Brand Colors */
+    --jarvis-primary: 270 80% 55%;
+    --jarvis-secondary: 260 70% 45%;
+    --jarvis-accent: 45 95% 65%;
+    --jarvis-glow: 270 100% 80%;
+    
+    /* Solo Leveling Progression */
+    --level-bronze: 25 85% 55%;
+    --level-silver: 210 15% 75%;
+    --level-gold: 45 95% 65%;
+    --level-diamond: 195 100% 85%;
+    --level-shadow: 270 80% 25%;
+    
+    /* System States */
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --error: 0 84% 60%;
+    --info: 210 100% 60%;
+
+    /* UI Component Colors */
+    --card: 240 15% 12%;
+    --card-foreground: 280 15% 95%;
+    
+    --popover: 240 20% 10%;
+    --popover-foreground: 280 15% 95%;
+    
+    --primary: 270 80% 55%;
+    --primary-foreground: 280 15% 95%;
+    
+    --secondary: 240 20% 15%;
+    --secondary-foreground: 280 15% 90%;
+    
+    --muted: 240 15% 18%;
+    --muted-foreground: 280 10% 70%;
+    
+    --accent: 45 95% 65%;
+    --accent-foreground: 240 15% 12%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 280 15% 95%;
+    
+    --border: 240 20% 20%;
+    --input: 240 20% 15%;
+    --ring: 270 80% 55%;
+    
+    /* Gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(270 80% 25%), hsl(260 70% 35%), hsl(270 60% 45%));
+    --gradient-level: linear-gradient(90deg, hsl(var(--level-bronze)), hsl(var(--level-gold)));
+    --gradient-jarvis: linear-gradient(135deg, hsl(var(--jarvis-primary)), hsl(var(--jarvis-secondary)));
+    
+    /* Shadows & Effects */
+    --shadow-glow: 0 0 20px hsl(var(--jarvis-glow) / 0.3);
+    --shadow-level: 0 4px 20px hsl(var(--jarvis-primary) / 0.4);
+    --shadow-card: 0 8px 32px hsl(240 80% 5% / 0.6);
+
+    --radius: 0.75rem;
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-cosmic);
+    background-attachment: fixed;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  /* Custom Animations */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: var(--shadow-glow); }
+    50% { box-shadow: 0 0 30px hsl(var(--jarvis-glow) / 0.5); }
+  }
+  
+  @keyframes level-up {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.1) rotate(5deg); }
+    75% { transform: scale(1.05) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  /* Utility Classes */
+  .gradient-cosmic { background: var(--gradient-cosmic); }
+  .gradient-jarvis { background: var(--gradient-jarvis); }
+  .gradient-level { background: var(--gradient-level); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-level { box-shadow: var(--shadow-level); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .animate-glow { animation: glow-pulse 2s ease-in-out infinite; }
+  .animate-level-up { animation: level-up 0.8s ease-out; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+}
+
