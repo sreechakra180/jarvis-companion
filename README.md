@@ -1,34 +1,69 @@
-# JarvisEvolved - Desktop AI Companion Client
+# JARVIS Companion
 
-A responsive, high-fidelity React frontend dashboard for a desktop AI companion, utilizing TypeScript, Tailwind CSS, and Shadcn UI.
+A study companion that turns diary entries and study hours into levels and streaks.
 
-# Overview
-Most AI companion apps utilize basic chat screens that lack desktop integration, dashboard analytics, or clean settings interfaces. `JarvisEvolved` provides a modular React client for desktop AI agents. Built with React, Vite, and Tailwind, it integrates Shadcn UI widgets to structure dashboard views, Google OAuth screens, and chat interfaces, establishing a modern UI framework for desktop assistant software.
+<!-- demo:start -->
+[![Watch the demo of JARVIS Companion](https://sreechakra180.github.io/project-videos/jarvis-companion/thumb.jpg)](https://sreechakra180.github.io/project-videos/jarvis-companion/)
 
-# Core Engineering Highlights
-* **Shadcn UI Widget Grid**: Deploys modern dashboard grids displaying connection logs, assistant statuses, and controls.
-* **Google OAuth Integration**: Configures client-side authentication screens (`GoogleAuth.tsx`) to manage user profiles securely.
-* **Vite React TS Build System**: Optimized bundler configurations featuring strict TypeScript types across component boundaries.
+**[Watch the video](https://sreechakra180.github.io/project-videos/jarvis-companion/)** (2:50, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/jarvis-companion/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# System Architecture
+**Status:** Demo mode - interface tested with sample data
+<!-- demo:end -->
+
+## The problem
+
+Long study plans are hard to stick to when progress is invisible.
+
+## What it does
+
+- Voice and text diary
+- Points, levels and streaks
+- Progress bars for each goal
+- Google sign-in
+- Mood and category for each entry
+
+## How it works
+
 ```mermaid
-graph TD
-    Client[React Frontend] --> |OAuth Token| Google[Google Authentication]
-    Client --> |Manage Views| Layout[Dashboard Layout]
-    Layout --> |State Updates| Widgets[Shadcn UI Widgets]
+flowchart LR
+    n00["Web app<br/>React"]
+    n10["Voice hook<br/>Speech to text"]
+    n20["Diary<br/>Entries"]
+    n21["Progress<br/>Hours and points"]
+    n30["Supabase<br/>Accounts and tables"]
+    n00 --> n10
+    n10 --> n20
+    n10 --> n21
+    n20 --> n30
+    n21 --> n30
 ```
-* **Auth Gateway**: Handles user profiles and session configurations.
-* **UI Grid Layer**: Interactive dashboard components styled with Tailwind CSS.
 
-# Tech Stack & Engineering Rationale
-* **React + Vite** -> Fast-refresh local development server and optimized build outputs.
-* **TypeScript** -> Guarantees type-safety across component states and API endpoints.
-* **TailwindCSS + Shadcn** -> Modern, responsive design components with custom styling rules.
-* **Bun Tooling** -> High-speed package locks and build executions.
+| Part | Where | What it does |
+|---|---|---|
+| Dashboard | `jarvis-evolved-companion-main/src/pages/JarvisDashboard.tsx` | Main screen |
+| Voice | `jarvis-evolved-companion-main/src/hooks/useJarvisVoice.ts` | Voice commands |
+| Account | `jarvis-evolved-companion-main/src/hooks/useAuth.ts` | Profile and points |
+| Diary | `jarvis-evolved-companion-main/src/components/VoiceDiary.tsx` | Entries |
+| Progress | `jarvis-evolved-companion-main/src/components/ProgressDashboard.tsx` | Goals |
 
-# Future Expansion
-* **WebSocket Integration**: Connect the frontend to a local Node.js server via WebSockets to stream voice telemetry.
-* **Dynamic Theme Engines**: Add dark mode layouts matching futuristic desktop control panels.
+## Design decisions
 
-# Developer Notes
-This dashboard was built to prototype AI client interfaces. Development focused on dashboard structures and auth integrations, showing how utility-first CSS frameworks can simplify interface development.
+- Points work the same for study, exercise and business goals
+- Voice uses the browser, not a paid service
+
+## Run it
+
+```
+cd jarvis-evolved-companion-main
+npm install
+npm run dev
+```
+
+## Built with
+
+React, TypeScript, Vite, Supabase, Web Speech API, shadcn/ui
+
+## Known limits
+
+- Recorded with a local stand-in for Supabase and a sample profile
+- Google sign-in and voice were not tested
