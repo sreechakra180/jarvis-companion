@@ -5,7 +5,7 @@ A study companion that turns diary entries and study hours into levels and strea
 <!-- demo:start -->
 [![Watch the demo of JARVIS Companion](https://sreechakra180.github.io/project-videos/jarvis-companion/thumb.jpg)](https://sreechakra180.github.io/project-videos/jarvis-companion/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/jarvis-companion/)** (3:00, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/jarvis-companion/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/jarvis-companion/)** (3:00, AI voice) · [Google Drive](https://drive.google.com/file/d/1aJYUpz7GJUPclWhjtmgSM0iSpeu5HbHL/view) · **[MP4 file](https://sreechakra180.github.io/project-videos/jarvis-companion/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Demo mode - interface tested with sample data
 <!-- demo:end -->
